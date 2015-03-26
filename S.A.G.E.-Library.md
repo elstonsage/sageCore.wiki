@@ -2,7 +2,7 @@
 
 <wiki:toc maxdepth#"1" />
 
-# app
+# _app_
 
 Basic S.A.G.E. Application Framework
 
@@ -87,14 +87,14 @@ Application framework for all SAGE programs
 
 
 
-# container
+# _container_
 
 S.A.G.E. Containers
 
 The container library provides the various useful container classes for S.A.G.E. utilizing STL containers or boost libraries.  Many of them are templatized.
 
 
-# data
+# _data_
 
 Basic S.A.G.E. Data framework needed for most SAGE programs
 
@@ -103,21 +103,21 @@ The data library provides the command-line argument parser, data reading modules
 The SAGEData class is the basic data needed for most SAGE programs. Not all elements are needed for all programs, but the extra overhead in having them included here is made up for in the ease of maintainability.
 
 
-# error
+# _error_
 
 Error library
 
 The error library defines errorstreams available to S.A.G.E. application programs.
 
 
-# fortran
+# _fortran_
 
 Module to support FORTRAN-formatted pedigree file
 
 The fortran library provides the routine to read in FORTRAN-formatted user files.
 
 
-# fped
+# _fped_
 
 Filtered Multipedigrees
 
@@ -257,7 +257,7 @@ RPED::RefMultiPedigree anywhere the access to the info is const, but may be opti
 
 
 
-# func
+# _func_
 
 Function
 
@@ -284,7 +284,7 @@ Any application which uses a class that inherits from SAGEData to process user s
 
 
 
-# functors
+# _functors_
 
 Creation of "hard-coded" algorithms dynamically at runtime
 
@@ -302,9 +302,9 @@ Consider the following flowchart for building a chair:
 
   3. Are we in the US?
 
-     - YES Contact EPA to get approval for design.
+     - YES: Contact EPA to get approval for design.
  
-     - NO Contact UN to form a chair subcommittee.
+     - NO: Contact UN to form a chair subcommittee.
 
   4. Assemble chair.
    
@@ -456,19 +456,19 @@ Consider the following flow chart:
 
 (Given HEIGHT and WEIGHT):
 
-1. Is HEIGHT > 10 ?
+Is HEIGHT > 10 ?
 
-1.1. YES: Is WEIGHT > 100 ?
+ 1. YES: Is WEIGHT > 100 ?
 
-1.1.1. YES: Print "go crazy"
+   - YES: Print "go crazy"
 
-1.1.2. NO: Print "eliminate earth"
+   - NO: Print "eliminate earth"
 
-1.2. NO: Is WEIGHT > 150 ?
+ 2. NO: Is WEIGHT > 150 ?
 
-1.2.1. YES: Exit with status 0.
+   - YES: Exit with status 0.
 
-1.2.2. NO: Print "eliminate earth"
+   - NO: Print "eliminate earth"
 
 The above flowchart can be decomposed into three distinct 'if' statements (HEIGHT > 10, WEIGHT > 100, WEIGHT > 150) and three distinct 'action' statements (Print "go crazy", Print "eliminate earth", Exit with status 0). With this in mind, let's see how we can turn it into functor-friendly code:
 
@@ -592,27 +592,27 @@ where 'condition' is the predicate functor and 'thenaction' and 'elseaction' are
 SAGE::FUNCTORS::While<...> (condition) [ bodyaction ]
 
 
-# gelim
+# _gelim_
 
 Genotype Elimination
 
 Routine for genotype elimination.
 
-# globals
+# _globals_
 
 S.A.G.E. Global Configuration Options
 
 The globals module is primarily for global options used to configure
 S.A.G.E. for various platforms, mostly for numerical compatibility, though it also includes typedefs that are of general use that aren't provided automatically on all platforms.
 
-# ibd
+# _ibd_
 
 Identity-by-Descent
 
 Library for IBD read, store, & write.
 
 
-# LSF
+# _LSF_
 
 Logical Structured Format
 
@@ -642,14 +642,14 @@ Currently as implemented, identifiers are case sensitive for use as a
 base.  Attribute names are not case sensitive.
 
 
-# lvec
+# _lvec_
 
 Lander-Green Likelihood Vector Library
 
 The Library for Lander-Green likelihood calculation.
 
 
-# maxfun
+# _maxfun_
 
 Function Maximization
 
@@ -660,7 +660,7 @@ Given initial estimates and bounds on the parameters of the function, and given 
 MAXFUN returns to the calling program the best parameterestimates it finds and the corresponding function value, as well as flags and other information describing the conditions under which the procedure terminates.  It also provides estimates of the gradient at the final parameter values and, optionally, quantities that, if the function maximized is the natural logarithm of a likelihood, estimate the standard deviations of the parameters.
 
 
-# maxfunapi
+# _maxfunapi_
 
 Maximization C++ API using MAXFUN
 
@@ -789,7 +789,6 @@ double MyKernel::calculateLikelihood()
 Your modified code should look like this:
 
 ```c++
-
 void MyKernel::Setup()
 {
   mymgr.addParameter("globalgroup", "t", MAXFUN::Parameter::INDEPENDENT, 0.0, -MAXFUN::MFINFINITY, MAXFUN::MFINFINITY);
@@ -799,7 +798,6 @@ double MyKernel::CalculateLikelihood()
 {
   return exp(-minfo("globalgroup", "t") * minfo("globalgroup", "t"));
 }
-
 ```
 
 Also, please note that the pulling out the parameter value by group name & parameter name is not the only way. You can also pull out parameter values by using their unique index number. This is advantageous because it avoids doing a name lookup, and hence runs a lot faster.
@@ -828,7 +826,6 @@ double MyKernel::calculateLikelihood()
 {
   return exp(-minfo(mytidx) * minfo(mytidx));
 }
-
 ```
 
 ### 5. Instantiate MaxFunction
@@ -855,7 +852,6 @@ int MyFunction::updatebounds(vector<double> & params)
 }
  
 MyFunction myfunc;
-
 ```
 
 ### 6. Maximize!
@@ -1011,12 +1007,12 @@ SAGE::MAXFUN::maximize(myparammgr, mymaxfunction, mysequencecfg, mydbg);
 Please consult the reference section of this manual for more detailed information. Each class has a detailed description that will explain much more about its functionality and use within the API.
 
 
-# mcmc
+#_ mcmc_
 
 Markiv Chain Monte Carlo Simulation Engine for Inheritance of Marker Alleles
 
 
-# mfsubmodels
+# _mfsubmodels_
 
 Submodels for use with Maxfun
 
@@ -1054,14 +1050,14 @@ For type-specific (usually by genotype) collections of values:
 SAGE::MFSUBMODELS::TypeSpecificSubmodel, SAGE::MFSUBMODELS::TypeSpecificParser
 
 
-# mlocus
+# _mlocus_
 
 Marker Locus Library
 
 Library for marker locus data storage & manipulation.
 
 
-# mped
+# _mped_
 
 Pedigree Structural Storage Classes
 
@@ -1109,19 +1105,16 @@ The derived storage classes (multipedigree, pedigree, subpedigree, family, and m
 In one extreme case, let's consider a template specialization where you didn't want any new information associated with your derived storage classes. You could accomplish this by using the SAGE::MPED::noinfo struct in your own template specialization:
 
 ```c++
-
 typedef SAGE::MPED::noinfo noinfo;
 typedef SAGE::MPED::multipedigree<noinfo, noinfo, noinfo, noinfo, noinfo> qmultipedigree;
 
 qmultipedigree m();
-
 ```
 
 Now, let's say you want to associate a status (valid vs. invalid) with every family in your template specialization.
 You can do this by creating a class to track validity, then declaring your storage classes with that status class as a template parameter:
 
 ```c++
-
 class StatusClass
 {
 public:
@@ -1131,13 +1124,11 @@ public:
 typedef SAGE::MPED::multipedigree<noinfo, StatusClass, noinfo, noinfo, noinfo> qmultipedigree;
 
 qmultipedigree m();
-
 ```
 
 Once you have created a template specialization of an mped derived storage class, you can use that specialization to create other storage classes with the same template parameters. Let's say you want to extend the previous example by creating a pedigreeiterator. Since the pedigreeiterator is templatized, you can fetch the correctly templatized form of the pedigreeiterator through the multipedigree specialization:
 
 ```c++
-
 class StatusClass
 {
 public:
@@ -1149,7 +1140,6 @@ typedef SAGE::MPED::multipedigree<noinfo, StatusClass, noinfo, noinfo, noinfo> q
 qmultipedigree m();
 
 qmultipedigree::pedigreeiterator p;
-
 ```
 
 ## Iterators
@@ -1179,14 +1169,14 @@ These iterators are used to traverse the different sets of data present in the e
 Please consult the modules section of this documentation for more detailed information. Also, remember that within each class there is a detailed description explaining more about how to use that class.
 
 
-# numerics
+# _numerics_
 
 Numerical Computation
 
 Place for the interface for external numerical libraries, lapack ..., and the definition of statistical functions. 
 
 
-# output
+# _output_
 
 Output Organizing and Rendering Library
 
@@ -1228,7 +1218,6 @@ Here's a quick example of how to construct a document and generate an output
 file:
 
 ```c++
-
 #include "output/output.h" // Include the necessary file
 
 using namespace SAGE::OUTPUT;
@@ -1247,7 +1236,6 @@ int main()
   s.generatePrettyPrintFile("foo.txt"); // Output the section's contents to 'foo.txt'
   s.generateXmlFile("foo.xml");         // Output the section's contents as XML to 'foo.xml'
 }
-
 ```
 
 Let's review the above example in a little more detail. First of all,
@@ -1336,7 +1324,7 @@ objects can be inserted into them:
 - Section [Section, Table, String, NamedDouble, NamedInt, NamedString]
 
 
-# pairs
+# _pairs_
 
 Member Pairs
 
@@ -1371,7 +1359,7 @@ A RelationMatrix is constructed with a RefMultiPedigree pointer as an
 argument. getrelationship and getcompleterelationship functions may then be used to get relationship information between any two members of the RefMultiPedigree.
 
 
-# peeling
+# _peeling_
 
 Templatized interface and caching algorithms for subpedigree peeling.
 
@@ -1409,7 +1397,7 @@ There are 4 functions in each category:
   * Posterior w/o mate - The cached result for the part of the pedigree posterior to the individual, but with all mates except a particular mate.
 
 
-# rped
+# _rped_
 
 Referenced Multipedigrees
 
@@ -1549,7 +1537,7 @@ for(rmp::pedigreeiterator ped mp.pedigreebegin(); ped !# mp.pedigreeend(); ++ped
 ```
 
 
-# sampling
+# _sampling_
 
 Sampling Library
 
@@ -1565,7 +1553,7 @@ multipedigree and manage the trait data from it. Using the primary class, SAGE::
 Take a look at the documentation for SAGE::SAMPLING::MemberDataSample for more information.
 
 
-# util
+# _util_
 
 Miscellaneous S.A.G.E. Utilities
 
