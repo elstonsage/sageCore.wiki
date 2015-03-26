@@ -58,10 +58,10 @@ designed to represent a version of SAGE.
 
 There is one important thing to keep in mind for building the app library in this respect! The app library contains an instance of VersionNumber (called  'version'). This instance is constructed on the basis of four pre-compiler defines:
 
-        SAGEMAINVERSION
-        SAGESUBVERSION 
-        SAGEMICROVERSION
-        SAGEBETAVERSION 
+        SAGE_MAIN_VERSION
+        SAGE_SUB_VERSION 
+        SAGE_MICRO_VERSION
+        SAGE_BETA_VERSION 
 
 These symbols must be defined for the app library to build correctly. If any one of them is missing, the compile will fail (with an informative error message). Make sure that you define these symbols somewhere in your make system.
 
@@ -129,13 +129,11 @@ Data provided to S.A.G.E. programs is often not immediately ready to be analyzed
 
 The FPED Library is a tool for altering pedigree structure based upon such criteria.  Based upon an underlying SAGE::RPED::RefMultiPedigree, generally the source data, it can create arbitrary pedigree structures in which the members map back to a source member, in effect changing pedigree structures to suit algorithmic needs.  Some needs which are supported are:
 
-```c++
 - Removing uninformative members (ex. GENIBD, MLOD)
 - Restructuring pedigree relationships (ex. RELTEST)
 - Removing inbreeding, loops, marriage chains or clusters (ex. ASSOC)
 - Splitting a subpedigree up into separate smaller subpedigrees (ex. GENIBD,
   MLOD)
-```
 
 And so on.  In these cases, the desired effect is to remove certain problematic or unneeded members, and/or to use different pedigree structures that are more amenable to the analysis.
 
@@ -149,7 +147,7 @@ The FPED library breaks down into two pieces:
 
 ### 1. FilteredMultipedigree Objects
 
-The !FilteredMultipedigree Objects are a SAGE::MPED::multipedigree derived template instantiation and the associated info classes.  Information is stored at the Multipedigree, Pedigree and Member levels.  The last, which differs from the SAGE::RPED::RefMultiPedigree, is provided for direct access to member data through the member themselves.
+The FilteredMultipedigree Objects are a SAGE::MPED::multipedigree derived template instantiation and the associated info classes.  Information is stored at the Multipedigree, Pedigree and Member levels.  The last, which differs from the SAGE::RPED::RefMultiPedigree, is provided for direct access to member data through the member themselves.
 
 The interfaces to the info classes mimic those provided by the
 SAGE::RPED::RefMultiPedigree, with a few minor changes and additions.  The member info class also mimics the SAGE::RPED::RefPedInfo interface, but reduces it to specifically target the member.  Algorithms written to use the
@@ -183,14 +181,12 @@ FilteredMultipedigree).
 Example code:
 
 ```c++
-
 RPED::RefMultiPedigree rp;
 .
 .
 .
 
 FPED::FilteredMultipedigree f(rp);
-
 ```
 
 ### 2. Adding Member and Lineage Information
@@ -202,13 +198,11 @@ subpedigree, or family to an existing FilteredMultipedigree based upon some filt
 Example code:
 
 ```c++
- 
 // f is (some) functor that takes a multipedigree element (in this case an RPED::RefMember)
 // and returns true or false
 filterfunctor<RPED::RefMember> filter;
 
 FPED::MPFilterer::addmultipedigreefilteredbymembers(f, rp, filter);
-
 ```
 
 Creating a custom FilteredMultipedigree is also fairly simple.  Each member which is added has its own info class, which is a reference back to the source RPED::RefMember.  These can be added when the addmember() function is called, or later modified to point to different members.  Note that they should not be modified after final construction of the FilteredMultipedigree, which uses the source information in setting up the pedigrees.
@@ -218,7 +212,6 @@ a new, uninformative member that was not in the source RPED::RefMultiPedigree.  
 Example code:
 
 ```c++
-
 // member came from somewhere...
 const RPED::RefMember& member;  
 
@@ -237,7 +230,6 @@ f.addmember(member.pedigree().name(), "dummy", MPED::male);
 filteredmember& fmember f.memberfind(member.pedigree().name(), member.name());
 
 fmember.info() FilteredMemberInfo(member);
-
 ```
 
 ### 3. Do a final construction of the FilteredMultipedigree
@@ -247,7 +239,6 @@ After members and their lineages are added, the filtered multipedigree must be b
 Example code:
 
 ```c++
-
 .
 . // Do lots of building
 .
@@ -256,7 +247,6 @@ Example code:
 f.construct()
 
 // f is ready for use.
-
 ```
 
 ## Using the FilteredMultipedigree
@@ -312,9 +302,9 @@ Consider the following flowchart for building a chair:
 
   3. Are we in the US?
 
-     YES Contact EPA to get approval for design.
+     - YES Contact EPA to get approval for design.
  
-     NO Contact UN to form a chair subcommittee.
+     - NO Contact UN to form a chair subcommittee.
 
   4. Assemble chair.
    
@@ -324,8 +314,7 @@ Assuming the program has implemented the above procedure in a straight-forward m
 
 Here's an example of how this flaw might show up in your program:
 
-```c++
-   
+```c++ 
 int main()
 {
   bool intheus areWeInTheUs();
@@ -347,7 +336,6 @@ int main()
     assembleChair();
   }
 }
-
 ```
 
 A common solution to this problem is to use function pointers. In the above case, you could easily write a function pointer to handle the conditional aspect of the loop.
@@ -356,7 +344,6 @@ In more complicated instances, however, it's useful to have a more comprehensive
 You can construct, at runtime, complex flow-control algorithms that eliminate the negative overhead of needless re-evaluation of static conditions. In addition, by constructing your algorithms dynamically as a series of distinct functional steps, you can better insert and remove steps from the overall sequence. To tempt you, here's an example of how the above could be written using the functors library:
 
 ```c++
-
 #include "functors/functors.h"
 
 void getWood       () { /* ... */ }
@@ -378,8 +365,7 @@ int main()
 
   for(sizet i 0; i < 10000; ++i)
     s();
-}
- 
+} 
 ```
 
 ## Functors: a review
@@ -388,11 +374,9 @@ A "functor" is well-known concept in C++. A functor is defined as any object (cl
 For instance, let's say you want a function to take in an int and return a string. According to this requirement, an acceptable functor would be any object with an operator() following the signature: std::string operator() (int) const. Also, the object must be default-constructable, copy-constructable, and assignable. For instance, all of the following classes are acceptable:
 
 ```c++
-
 class foo { public: std::string operator() (int x) const { return "hi!"; } };
 
 struct bar { public: std::string operator() (int y) const { std::ostringstream s; s << y; return s.
-
 ```
 
 To review: Given a return type and function arguments, a functor is any object that (1) is default-constructable, (2) is copy-constructable, (3) is assignable, and (4) has a publicly accessible operator() following the signature: returntype operator() (argument list) const.
