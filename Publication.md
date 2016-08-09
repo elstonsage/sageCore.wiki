@@ -383,6 +383,7 @@ YEAR 2005 and before
     Yu H et al (1998) Identification of human plasma kallikrein gene polymorphisms and evaluation of their role in end-stage renal disease. Hypertension 31 (4):906-911. SIBPAL 
 
     Collins JS and Go RC (1997) Disease classification and transmission effects on linkage analyses in the NIMH1 bipolar disorder pedigrees. Genet Epidemiol 14 (6):587-592. SIBPAL
+
     Davis S and Weeks DE (1997) Comparison of nonparametric statistics for detection of linkage in nuclear families: single-marker evaluation. Am J Hum Genet 61 (6):1431-1444. SIBPAL 
 
     DeStefano AL et al (1997) Detecting linkage for a complex disease using simulated extended pedigrees. Genet Epidemiol 14 (6):981-986. SIBPAL 
