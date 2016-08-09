@@ -36,6 +36,8 @@ YEAR 2012
 
 	Amos CI, Schnell A, Chen WV, Elson RC (2012). Model-free tests for genetic linkage. Curr Protoc Hum Genet; Chapter 1:Unit1.8. doi: 10.1002/0471142905.hg0108s75. PMID: 23074068. SIBPAL
 
+	Articles in Statistical Human Genetics, Methods and Protocols. Edited by RC Elston, JM Satagopan, Shuying Sun. Humana Press: Springer, Nordrecht Heidelberg London (2012): Chapters 5, 10, 11, 12, 13, 14, 15, 16. 20, 30
+
 YEAR 2011
 
     Schnell AH, Sun X, Igo, RP, Elston, RC (2011) Some Capabilities for Model-Based Model-Free Linkage Analysis using the Program Package S.A.G.E. (Statistical Analysis for Genetic Epidemiology) 73:237-246 PMID: 22189466. SIBPAL, AGEON 
