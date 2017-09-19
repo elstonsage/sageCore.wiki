@@ -4,13 +4,19 @@ Users of S.A.G.E. Software are requested to post bibliographic information about
 
 The recommended way of referencing the current release of the S.A.G.E. programs is as follows:
 
-S.A.G.E. 6.3 [2012]. Statistical Analysis for Genetic Epidemiology http://darwin.cwru.edu/sage/.
+S.A.G.E. 6.4 [2016]. Statistical Analysis for Genetic Epidemiology http://darwin.cwru.edu/sage/.
 
 
+
+YEAR 2017
+
+	Miranda-Lora AL, Vilchis-Gil J, Molina-Díaz M, Flores-Huerta S,  Klünder-Klünder M. Heritability, parental transmission and environment correlation of pediatric-onset type 2 diabetes mellitus and metabolic syndrome-related traits. Diabetes Res Clin Pract. 2017; 126: 151-159. ASSOC, FCOR
+
+	Miranda-Lora AL, Cruz M, Molina-Díaz M, Gutiérrez J, Flores-Huerta S, Klünder-Klünder M. Associations of common variants in the SLC16A11, TCF7L2, and ABCA1 genes with pediatric-onset type 2 diabetes and related glycemic traits in families: A case-control and case-parent trio study. Pediatric Diabetes 2017; DOI 10.1111/pedi.12497. ASSOC, PEDINFO, FCOR
 
 YEAR 2015
 
-	Kim Y, Lee Y, Lee S, Kim NH, Lim J, Kim YJ, Oh JH, Min H, Lee M,  Seo HJ, Lee SH, Sung J, Cho N, Kim BJ, Han BG, Elston RC, Won S, Lee J (2015). On the Estimation of Heritability with Family-Based and Population-Based Samples.  BioMed Research International, vol. 2015, Article ID 671349, 9 pages, 2015. doi:10.1155/2015/671349. ASSOC, PEDINFO, FCOR
+	Kim Y, Lee Y, Lee S, Kim NH, Lim J, Kim YJ, Oh JH, Min H, Lee M,  Seo HJ, Lee SH, Sung J, Cho N, Kim BJ, Han BG, Elston RC, Won S, Lee J (2015). On the Estimation of Heritability with Family-Based and Population-Based Samples.  BioMed Research International, vol. 2015, Article ID 671349, 9 pages, 2015. doi:10.1155/2015/671349. TDTEX
 
 YEAR 2014
 
